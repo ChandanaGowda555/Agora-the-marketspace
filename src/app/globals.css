@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #2C4A3E;
+  --color-primary-light: #3D6454;
+  --color-primary-dark: #1E332A;
+  --color-secondary: #C86A4B;
+  --color-secondary-light: #D98366;
+  --color-accent: #9D91A3;
+  --color-accent-light: #B2A7B8;
+  --color-ivory: #FAF9F5;
+  --color-ivory-dark: #F3F1E9;
+  --color-dark: #121C17;
+  --color-dark-muted: #24352D;
+  --color-border-sage: #E2E8E5;
+  
+  --font-sans: var(--font-jakarta), var(--font-geist-sans), sans-serif;
+  --font-serif: var(--font-playfair), serif;
+  
+  --animate-pulse-slow: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-float: float 6s ease-in-out infinite;
+}
+
+@layer base {
+  :root {
+    --background: 45 20% 97%; /* Soft Ivory #FAF9F5 */
+    --foreground: 156 30% 12%; /* #121C17 */
+    --border: 156 12% 90%;
+    --ring: 156 25% 23%;
+  }
+
+  .dark {
+    --background: 156 30% 6%; /* Super Dark Sage */
+    --foreground: 45 20% 97%;
+    --border: 156 20% 15%;
+    --ring: 16 53% 54%;
+  }
+
+  body {
+    background-color: #FAF9F5;
+    color: #121C17;
+    overflow-x: hidden;
+  }
+}
+
+/* Custom CSS utilities for premium Vercel/Stripe/Linear visuals */
+
+/* Grid background like Stripe/Vercel */
+.bg-grid-pattern {
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, rgba(44, 74, 62, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(44, 74, 62, 0.04) 1px, transparent 1px);
+}
+
+.bg-dot-pattern {
+  background-size: 24px 24px;
+  background-image: radial-gradient(circle, rgba(44, 74, 62, 0.07) 1px, transparent 1px);
+}
+
+/* Glassmorphism cards */
+.glass-card {
+  background: rgba(250, 249, 245, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(44, 74, 62, 0.08);
+  box-shadow: 
+    0 1px 2px rgba(44, 74, 62, 0.02),
+    0 4px 12px rgba(44, 74, 62, 0.03);
+}
+
+.glass-card-hover:hover {
+  background: rgba(250, 249, 245, 0.95);
+  border-color: rgba(44, 74, 62, 0.2);
+  box-shadow: 
+    0 4px 20px rgba(44, 74, 62, 0.06),
+    0 1px 3px rgba(44, 74, 62, 0.02);
+  transform: translateY(-2px);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Custom premium scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #FAF9F5;
+}
+::-webkit-scrollbar-thumb {
+  background: #C86A4B;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #A95A3E;
+}
+
+/* Text Selection */
+::selection {
+  background: #C86A4B;
+  color: #FAF9F5;
+}
+
+/* Floating animation */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
